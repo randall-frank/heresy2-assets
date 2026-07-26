@@ -438,7 +438,7 @@ function expand_text_to_html(text) {
     var outerScrollContainer = document.querySelector('.outerContainer');
 
     // page features setup
-    setupTheme(globalTagTheme);
+    // setupTheme(globalTagTheme);
     // var hasSave = loadSavePoint();
     var hasSave = false;
     setupButtons(hasSave);
