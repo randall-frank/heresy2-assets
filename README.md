@@ -1,4 +1,7 @@
 [![CC BY 4.0][cc-by-shield]][cc-by]
+[![Itch.io](https://img.shields.io/badge/Itch.io-fa5c5c.svg)](https://myleftgoat.itch.io/heresy2)
+[![Ink](https://img.shields.io/badge/Ink-BA372C.svg)](https://www.inklestudios.com/ink/)
+
 
 # Heresy II: Of What Mettle Gods?
 
@@ -79,17 +82,36 @@ build.py has several options:
 - clean
 
   - Remove the contents of the `build` directory.
+
 - build,fullbuild
 
   - rebuild the entire `build` directory. This does a `clean` followed by copying
     the contents of the `src/html` and `src/media` directories into `build`.  Finally,
     it does a `build` which regenerates the story Javascript file.
+
 - serve [--port {portnumber}] [--nobrowser]
 
   - This option starts a web server that serves up the contents of the `build`
     directory on the selected port.  This simulates an actual web deployment. The
-    default port is 9000.  By default, a web browser tab will be opened to view 
+    default port is 9000.  By default, a web browser tab will be opened to view
     the story. `--nobrowser` may be used to suppress the opening of the tab.
+
+- release
+
+  - This will first execute a `build` operation, then create a zip file of the
+    contents of the `build` directory.  It will generate a file named: `heresy2_vX.Y.Z.zip`
+    where X.Y.Z is the current build version from version.txt.  The resulting
+    zip file can be served to view the story.  It can be used on platforms like
+    `itch.io <https://itch.io>`_.
+
+- ghpages [--ghmsg 'commit message']
+
+  - ghpages will first execute a `build` operation. It will then push the contents of
+    the `build` directory to the `gh-pages` branch of the current git repository.  This
+    will make the story available on GitHub Pages.  The `--ghmsg` option allows you to
+    specify a commit message for the push.  The default is the current version number
+    of the story.
+
 
 ## Versioning:
 

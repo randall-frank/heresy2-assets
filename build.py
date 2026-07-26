@@ -14,6 +14,8 @@ import shutil
 import stat
 import subprocess
 import requests
+from ghp_import import ghp_import
+
 
 try:
     import git
@@ -31,27 +33,6 @@ with open("version.txt", "r") as f:
     
 # Get the current time/date
 __version_date__ = datetime.datetime.now().isoformat(timespec='minutes', sep=" ") 
-    
-"""
-Command line build tool:
-
-python build.py [operation] [options]
-
-Operations:
-
-clean
-build
-release
-serve [--port port] [--nobrowser]
-
-Note:
-
-The 'inklecate' tool needs to be in the search path
-and executable.  If it is not in the search path,
-set HERESY2_INKLECATE to the complete pathname to the
-executable.
-
-"""
 
 
 def build_story_js() -> None:
@@ -286,6 +267,18 @@ def serve(port: int = 9000, nobrowser: bool = False) -> None:
     print("Server stopped.")
 
 
+def gh_pages(commit_str: str = "Update pages") -> None:
+    """
+    Deploy the current build directory to GitHub Pages.
+    :return: None
+    """
+    # Check if we are in a git repository
+    if not os.path.exists(".git"):
+        log.error("Not in a git repository")
+    build()
+    ghp_import('build', push=True, mesg=commit_str)
+    
+    
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -312,6 +305,10 @@ if __name__ == "__main__":
 
     release_parser = cmd_parsers.add_parser("release", help="Rebuild & generate a tarball of 'build' directory")
 
+    gh_pages_parser = cmd_parsers.add_parser("ghpages", help="Rebuild & push 'build' directory to 'gh_pages' branch")
+    gh_pages_parser.add_argument("--ghmsg", help=f"Commit message. default:'Release version:{__version__}'", 
+                                 default=f"Release version:{__version__}")
+    
     args = parser.parse_args()
 
     # Set up logging
@@ -330,7 +327,13 @@ if __name__ == "__main__":
         clean(remove_cli_tools=True)
     elif args.cmd == "serve":
         serve(port=args.port, nobrowser=args.nobrowser)
-    
+    elif args.cmd == "ghpages":
+        gh_pages(commit_str=args.ghmsg)
+    else:
+        print(f"Unknown command: {args.cmd}")
+        parser.print_help()
+        exit(-1)
+        
     log.info("Operation complete")
     
     exit(0)
