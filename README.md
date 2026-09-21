@@ -54,7 +54,12 @@ Usage: inklecate <options> <ink file> ...
 However, in most cases you can just run the command `python build.py build`
 and the tools will be downloaded into the directory `ink_tools`.
 
-One can use the `build.py` file to build and run the story:
+## Running:
+
+Game builds are hosted on the github pages for this project.  Thus, the game can be played using
+this link: <a href="https://randall-frank.github.io/heresy2-assets/" target="_blank">Heresy II: Of What Mettle Gods?</a>
+
+Alternatively, one can use the `build.py` file to build and run the story:
 
 ```
 python build.py build
